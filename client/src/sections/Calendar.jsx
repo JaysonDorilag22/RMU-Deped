@@ -1,14 +1,14 @@
-import React, { useState, useMemo } from 'react';
-import { Calendar as BigCalendar, dateFnsLocalizer } from 'react-big-calendar';
-import { format, parse, startOfWeek, getDay } from 'date-fns';
-import enUS from 'date-fns/locale/en-US';
-import 'react-big-calendar/lib/css/react-big-calendar.css';
-import Heading from '../components/Heading';
-import DuolingoButton from '../components/DuolingoButton';
-import { Calendar as CalendarIcon, List } from 'lucide-react';
+import React, { useState, useMemo } from "react";
+import { Calendar as BigCalendar, dateFnsLocalizer } from "react-big-calendar";
+import { format, parse, startOfWeek, getDay } from "date-fns";
+import enUS from "date-fns/locale/en-US";
+import "react-big-calendar/lib/css/react-big-calendar.css";
+import Heading from "../components/Heading";
+import DuolingoButton from "../components/DuolingoButton";
+import { Calendar as CalendarIcon, List } from "lucide-react";
 
 const locales = {
-  'en-US': enUS
+  "en-US": enUS,
 };
 
 const localizer = dateFnsLocalizer({
@@ -20,114 +20,114 @@ const localizer = dateFnsLocalizer({
 });
 
 export default function Calendar() {
-  const [view, setView] = useState('month');
+  const [view, setView] = useState("month");
   const [date, setDate] = useState(new Date());
   const [showList, setShowList] = useState(false);
 
   const events = [
     {
       id: 1,
-      title: 'First Day of Classes',
+      title: "First Day of Classes",
       start: new Date(2025, 9, 6),
       end: new Date(2025, 9, 6),
-      type: 'academic',
-      description: 'Official start of School Year 2025-2026'
+      type: "academic",
+      description: "Official start of School Year 2025-2026",
     },
     {
       id: 2,
-      title: 'National Heroes Day',
+      title: "National Heroes Day",
       start: new Date(2025, 9, 27),
       end: new Date(2025, 9, 27),
-      type: 'holiday',
-      description: 'Regular Holiday - No Classes'
+      type: "holiday",
+      description: "Regular Holiday - No Classes",
     },
     {
       id: 3,
-      title: 'Parent-Teacher Conference',
+      title: "Parent-Teacher Conference",
       start: new Date(2025, 9, 15),
       end: new Date(2025, 9, 15),
-      type: 'meeting',
-      description: 'Monthly parent-teacher meeting'
+      type: "meeting",
+      description: "Monthly parent-teacher meeting",
     },
     {
       id: 4,
-      title: 'Midterm Examinations',
+      title: "Midterm Examinations",
       start: new Date(2025, 9, 20),
       end: new Date(2025, 9, 24),
-      type: 'exam',
-      description: 'First Quarter Midterm Exams'
+      type: "exam",
+      description: "First Quarter Midterm Exams",
     },
     {
       id: 5,
-      title: 'Teachers Training Workshop',
+      title: "Teachers Training Workshop",
       start: new Date(2025, 9, 10),
       end: new Date(2025, 9, 11),
-      type: 'training',
-      description: 'Professional Development Workshop'
+      type: "training",
+      description: "Professional Development Workshop",
     },
     {
       id: 6,
-      title: 'All Saints Day',
+      title: "All Saints Day",
       start: new Date(2025, 10, 1),
       end: new Date(2025, 10, 1),
-      type: 'holiday',
-      description: 'Regular Holiday - No Classes'
+      type: "holiday",
+      description: "Regular Holiday - No Classes",
     },
     {
       id: 7,
-      title: 'Bonifacio Day',
+      title: "Bonifacio Day",
       start: new Date(2025, 10, 30),
       end: new Date(2025, 10, 30),
-      type: 'holiday',
-      description: 'Regular Holiday - No Classes'
+      type: "holiday",
+      description: "Regular Holiday - No Classes",
     },
     {
       id: 8,
-      title: 'Final Examinations',
+      title: "Final Examinations",
       start: new Date(2025, 11, 15),
       end: new Date(2025, 11, 19),
-      type: 'exam',
-      description: 'First Quarter Final Exams'
+      type: "exam",
+      description: "First Quarter Final Exams",
     },
     {
       id: 9,
-      title: 'Christmas Break Start',
+      title: "Christmas Break Start",
       start: new Date(2025, 11, 20),
       end: new Date(2025, 11, 20),
-      type: 'break',
-      description: 'Start of Christmas Vacation'
+      type: "break",
+      description: "Start of Christmas Vacation",
     },
     {
       id: 10,
-      title: 'Intramurals Week',
+      title: "Intramurals Week",
       start: new Date(2025, 10, 10),
       end: new Date(2025, 10, 14),
-      type: 'activity',
-      description: 'Annual Sports and Cultural Festival'
-    }
+      type: "activity",
+      description: "Annual Sports and Cultural Festival",
+    },
   ];
 
   const eventStyleGetter = (event) => {
     const styleMap = {
-      academic: { backgroundColor: '#04508c', color: 'white' },
-      holiday: { backgroundColor: '#dc2626', color: 'white' },
-      meeting: { backgroundColor: '#facf20', color: '#000' },
-      exam: { backgroundColor: '#7c3aed', color: 'white' },
-      training: { backgroundColor: '#059669', color: 'white' },
-      break: { backgroundColor: '#f97316', color: 'white' },
-      activity: { backgroundColor: '#ec4899', color: 'white' }
+      academic: { backgroundColor: "#04508c", color: "white" },
+      holiday: { backgroundColor: "#dc2626", color: "white" },
+      meeting: { backgroundColor: "#facf20", color: "#000" },
+      exam: { backgroundColor: "#7c3aed", color: "white" },
+      training: { backgroundColor: "#059669", color: "white" },
+      break: { backgroundColor: "#f97316", color: "white" },
+      activity: { backgroundColor: "#ec4899", color: "white" },
     };
 
     return {
-      style: styleMap[event.type] || { backgroundColor: '#04508c', color: 'white' }
+      style: styleMap[event.type] || { backgroundColor: "#04508c", color: "white" },
     };
   };
 
   const filteredEvents = useMemo(() => {
     const currentMonth = date.getMonth();
     const currentYear = date.getFullYear();
-    
-    return events.filter(event => {
+
+    return events.filter((event) => {
       const eventDate = new Date(event.start);
       return eventDate.getMonth() === currentMonth && eventDate.getFullYear() === currentYear;
     });
@@ -152,42 +152,54 @@ export default function Calendar() {
 
       <div className="bg-white rounded-xl shadow-lg p-6">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
-          <div className="flex gap-2">
+          <div className="flex flex-wrap sm:flex-nowrap gap-2 w-full justify-center sm:justify-start">
             <DuolingoButton
-              variant={view === 'month' ? 'primary' : 'tertiary'}
+              variant={view === "month" ? "primary" : "tertiary"}
               size="small"
-              onClick={() => { setView('month'); setShowList(false); }}
+              onClick={() => {
+                setView("month");
+                setShowList(false);
+              }}
+              className="flex-1 sm:flex-none"
             >
               Month
             </DuolingoButton>
+
             <DuolingoButton
-              variant={view === 'week' ? 'primary' : 'tertiary'}
+              variant={view === "week" ? "primary" : "tertiary"}
               size="small"
-              onClick={() => { setView('week'); setShowList(false); }}
+              onClick={() => {
+                setView("week");
+                setShowList(false);
+              }}
+              className="flex-1 sm:flex-none"
             >
               Week
             </DuolingoButton>
+
             <DuolingoButton
-              variant={view === 'day' ? 'primary' : 'tertiary'}
+              variant={view === "day" ? "primary" : "tertiary"}
               size="small"
-              onClick={() => { setView('day'); setShowList(false); }}
+              onClick={() => {
+                setView("day");
+                setShowList(false);
+              }}
+              className="flex-1 sm:flex-none"
             >
               Day
             </DuolingoButton>
+
             <DuolingoButton
-              variant={showList ? 'primary' : 'tertiary'}
+              variant={showList ? "primary" : "tertiary"}
               size="small"
               onClick={() => setShowList(!showList)}
+              className="flex-1 sm:flex-none"
             >
               List
             </DuolingoButton>
           </div>
 
-          <DuolingoButton
-            variant="tertiary"
-            size="small"
-            onClick={() => setDate(new Date())}
-          >
+          <DuolingoButton variant="tertiary" size="small" onClick={() => setDate(new Date())}>
             Today
           </DuolingoButton>
         </div>
@@ -224,7 +236,7 @@ export default function Calendar() {
         </div>
 
         {!showList ? (
-          <div style={{ height: '600px' }}>
+          <div style={{ height: "600px" }}>
             <BigCalendar
               localizer={localizer}
               events={events}
@@ -235,15 +247,13 @@ export default function Calendar() {
               onNavigate={setDate}
               date={date}
               eventPropGetter={eventStyleGetter}
-              style={{ height: '100%' }}
+              style={{ height: "100%" }}
               popup
             />
           </div>
         ) : (
           <div className="space-y-4">
-            <h3 className="text-xl font-bold text-primary mb-4">
-              Events for {format(date, 'MMMM yyyy')}
-            </h3>
+            <h3 className="text-xl font-bold text-primary mb-4">Events for {format(date, "MMMM yyyy")}</h3>
             {sortedEvents.length > 0 ? (
               sortedEvents.map((event) => (
                 <div
@@ -263,9 +273,8 @@ export default function Calendar() {
                       <div className="flex items-center gap-2 text-xs text-gray-500">
                         <CalendarIcon className="h-3 w-3" />
                         <span>
-                          {format(event.start, 'MMM d, yyyy')}
-                          {event.start.getTime() !== event.end.getTime() &&
-                            ` - ${format(event.end, 'MMM d, yyyy')}`}
+                          {format(event.start, "MMM d, yyyy")}
+                          {event.start.getTime() !== event.end.getTime() && ` - ${format(event.end, "MMM d, yyyy")}`}
                         </span>
                       </div>
                     </div>
